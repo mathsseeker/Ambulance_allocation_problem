@@ -10,6 +10,16 @@ scorer, greedy and GRASP (`person2/`). Nothing outside `person4/` is changed.
 | `baselines.py` | `do_nothing` (stay put, forced moves to nearest open base) and `myopic_greedy` (coverage only, one ambulance at a time) | done (Phase 1) |
 | `tests/test_baselines.py` | Hand-checked tiny-map cases + validity/determinism on 30 random instances, cross-checked with Person 1's `evaluate()` | 37/37 pass |
 | `checks/check_baselines.py` | Sanity check vs Gurobi optimum on Person 2's 55 small instances | done |
+| `exact.py` | `gurobi_exact` (wraps Person 1's `solve_robust`, proven lexicographic optimum) and `brute_force` (complete enumeration, no Gurobi) | done (Phase 2) |
+| `tests/test_exact.py` | Brute force by hand, = naive enumeration (20), Gurobi = brute force (30), infeasible handling | pass |
+| `checks/check_exact.py` | Gurobi on Person 3's 200 scenarios, Gurobi = brute force where enumerable, size probe -> `results/exact_*.csv` | done |
+
+## Phase 2 findings (pip Gurobi licence, cloud Linux, Python 3.13)
+
+- Person 3's 200 catalog scenarios: all OPTIMAL, median 0.03 s, max 0.16 s. Gurobi = brute force on all 80 enumerable ones.
+- The licence (2000 vars/constrs) is NOT the binding limit, except Fez case 3: OPTIMAL up to |I| = 40 at T = 20 and |I| = 30 at T = 30,
+  SIZE_LIMIT from about 34 (T = 30) / 50 (T = 20). Elsewhere base capacity runs out first (Edmonton ~24, Madrid ~35, Fez 1 ~33, Fez 2 ~41).
+- Person 2's 8 'medium' instances solve to proven optimality in < 0.1 s; their best-known plans equal the optimum on all 8.
 
 ## Run
 
