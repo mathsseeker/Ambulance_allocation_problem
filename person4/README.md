@@ -27,3 +27,14 @@ scorer, greedy and GRASP (`person2/`). Nothing outside `person4/` is changed.
 .venv/bin/python -m pytest person4/tests -v
 .venv/bin/python person4/checks/check_baselines.py
 ```
+
+## Phase 3: benchmark (`experiments/`)
+
+| File | What it does |
+|---|---|
+| `experiments/run_benchmarks.py` | 460 instances (Person 3's 200 + 260 larger), 5 methods, one CSV row each. Resumable; `--retry-exact` re-runs only non-OPTIMAL Gurobi rows (after a licence upgrade); `--pilot` = 20-instance check |
+| `experiments/summarize.py` | Scores every row against the proven optimum (or best known), first goal lost, coverage gap -> `results/benchmark_scored.csv`, `results/benchmark_summary.md` |
+| `tests/test_benchmark_tools.py` | History slicing, priority-order scoring, reference choice, instance ids |
+
+Full run: 6,283 s on a 4-core cloud Xeon (see `results/benchmark_runs_environment.json`). Final numbers should be re-run on the report machine.
+Goal-4 values within 1e-5 count as equal (Gurobi's own numerical tolerance; see `summarize.py`).
