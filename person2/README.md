@@ -24,9 +24,27 @@ The model itself is in `reports/Model_R_Formulation.pdf`.
 | `grasp.py` | **The heuristic**: `grasp(inst, beta, iterations, time_limit, seed, mode)` repeats construction + local search and returns the best plan, its goals, runtime and an improvement history | ✅ done |
 | `checks/check_grasp.py` | Valid, reproducible, time limit; optimal vs number of iterations; medium runtime | ✅ 55/55 optimal from 50 iterations |
 | `tests/` | pytest tests, no Gurobi needed (about 5 s): goals checked by hand on a tiny 3-base map, Model R's strict order, edge cases, GRASP = brute force on 30 instances | ✅ 49/49 pass |
+| `checks/check_official.py` | GRASP (β = 0.25, 50 iterations) vs Gurobi on Person 3's 200 official scenarios (`person3/scenarios_multiregion.csv`, 4 or 8 ambulances) | ✅ optimal on 195/200 |
 | `experiment/run_experiment.py` | The β / iterations experiment: every β × 5 seeds on 55 small + 8 medium instances; saves `results/runs.csv` and `results/history.csv` | ✅ done (about 30 min) |
 | `report/heuristic_design.tex` (+ `.pdf`) | Report section 3, Heuristic Design: method, construction and RCL, moves, acceptance, parameters, validation and choice of β. Same notation as Model R's formulation | ✅ draft done |
 | `experiment/make_plots.py` | Tables (`results/tables.md`) and plots (`results/*.png`) from the saved results | ✅ done |
+
+## Official scenarios (Person 3)
+
+GRASP (β = 0.25, 50 iterations, seed 0) vs Gurobi on all 200 official scenarios:
+
+| region | scenarios | GRASP optimal | GRASP s/run | Gurobi s/run |
+|---|---|---|---|---|
+| Fez-Meknes | 120 | 118 | 0.91 | 0.03 |
+| Madrid | 40 | 37 | 0.08 | 0.003 |
+| Edmonton | 40 | 40 | 0.38 | 0.04 |
+| **total** | **200** | **195** | | |
+
+The 5 misses: 3 (Madrid) tie on goals 1-3 and lose less than 0.01% coverage; 2 (Fez) have
+**one extra move** (goal 3). One of those is fixed with 200 iterations; the other
+(`fez_case1_I8_T30_S0_seed0`) is not, with 200 iterations or with 5 seeds: removing that move
+probably needs three ambulances to change base at once, which MOVE + SWAP cannot do in one step.
+At these sizes Gurobi (pip licence) is faster than GRASP.
 
 ## β / iterations experiment (`experiment/`)
 

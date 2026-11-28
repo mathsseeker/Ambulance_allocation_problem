@@ -158,7 +158,11 @@ result as Gurobi and as brute force on 55 small instances (40 Madrid, 15 Fez-Mek
 incremental evaluation gives identical keys to the full one on 5028 tested changes. 49 automatic
 tests check the goals by hand on a 3-base map, the priority order, edge cases (no free ambulance,
 one free spot left, an ambulance at a sleeping base) and that GRASP matches brute force on
-30 random instances.
+30 random instances. On the team's 200 official scenarios (Section~4; 4 or 8 ambulances),
+GRASP with $\beta = 0.25$ and 50 iterations reaches Gurobi's optimum on 195. Of the five misses,
+three tie on $f_1$--$f_3$ and lose less than 0.01\% coverage, and two have one extra move ($f_3$);
+one of these persists with 200 iterations, which suggests that removing that move needs three
+ambulances to change base at once, beyond a single MOVE or SWAP.
 
 \paragraph{Choice of $\beta$ and $N$.} Each $\beta$ was run with 5 seeds on the 55 small
 instances (50 iterations, compared with Gurobi's optimum) and on 8 medium instances (Fez-Meknes
