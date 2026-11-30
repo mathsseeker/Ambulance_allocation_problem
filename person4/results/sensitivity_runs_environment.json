@@ -1,0 +1,19 @@
+{
+  "when": "2026-11-29 20:43:48",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cores": 4,
+  "python": "3.13.18",
+  "gurobi": "14.0.0",
+  "gurobi_licence_info": "None",
+  "grasp": {
+    "beta": 0.25,
+    "iterations": 100,
+    "time_limit": 60.0,
+    "seed": 0,
+    "mode": "first"
+  },
+  "gurobi_time_limit_s": 60.0,
+  "workers": 4,
+  "note": "jobs run in parallel, one per worker"
+}
